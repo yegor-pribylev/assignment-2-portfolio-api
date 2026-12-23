@@ -69,13 +69,3 @@ The collection reads back the updated profile, deletes it, then tries to read, r
 
 [Open full-size screenshot](screenshots/delete.png)
 
-## Test results
-
-With the server running, import [the collection](portfolio.postman_collection.json) into Postman and run it in order. The first request saves the new ID for the remaining requests. Each test checks the status code and the JSON response.
-
-| Postman CLI run | Total | Failed |
-| --- | ---: | ---: |
-| HTTP requests | 14 | 0 |
-| Tests of status and JSON response | 14 | 0 |
-
-The API uses one model for storage and one validator for both writes. Testing the requests in sequence showed that a rejected update keeps the previous data and that deleting a profile removes it from later lookups.
