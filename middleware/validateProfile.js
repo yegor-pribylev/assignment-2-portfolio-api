@@ -11,7 +11,6 @@ function validateProfile(req, res, next) {
         }
         data[field] = value.trim();
     }
-    // Expect name@domain.com with no spaces.
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(data.email)) {
         return res.status(400).json({ error: "Invalid email" });
